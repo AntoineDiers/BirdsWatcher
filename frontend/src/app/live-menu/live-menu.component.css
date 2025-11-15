@@ -1,0 +1,23 @@
+.live-menu{
+  height: 100%;
+  padding-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.live-button{
+  height : 40px;
+  width: 250px;
+  border-style: none;
+  box-shadow:none;
+  font-size: 14px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.p-button-label
+{ 
+  text-align: left;
+}

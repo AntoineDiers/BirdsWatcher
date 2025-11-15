@@ -1,0 +1,73 @@
+<div class="files-menu">
+
+    <div class="files-menu-scrollable">
+
+        <div class="header content-color-text"> Vidéos non archivées </div>
+        <div class="separating-line content-color"></div>
+
+        <div *ngFor="let recording of recordingsOfSelectedDay.unarchived_recordings; trackBy:trackByRecording" 
+        [ngClass]="isRecordingPlaying(recording) ? 'white-color file-entry' : 'background-color-2 file-entry'">
+            <p-button 
+                icon="fa fa-play standout-color-text"          
+                [rounded]="true" 
+                styleClass="icon-button transparent-color hover-color"
+                (onClick)="onPlayRecording($event,recording)"/>
+            <div class="file-label-container content-color-text"> 
+                <span class="file-label">{{getRecordingLabel(recording)}}</span> 
+            </div>
+
+            <p-button 
+                icon="fa fa-folder-open content-color-text"          
+                [rounded]="true" 
+                styleClass="icon-button transparent-color hover-color"
+                (onClick)="onArchiveRecording($event,recording)"/>
+        </div>
+
+        <p-button 
+            icon="fa fa-trash content-color-text"
+            label="Supprimer les vidéos non archivées"          
+            [rounded]="true" 
+            styleClass="text-button standout-color hover-color-standout content-color-text drop-shadow"
+            (onClick)="onRemoveUnarchivedRecordings($event)"/>
+
+        <div class="header content-color-text"> Vidéos archivées </div>
+        <div class="separating-line content-color"></div>
+
+        <div *ngFor="let recording of recordingsOfSelectedDay.archived_recordings; trackBy:trackByRecording" 
+        [ngClass]="isRecordingPlaying(recording) ? 'white-color file-entry' : 'background-color-2 file-entry'">
+            <p-button 
+                icon="fa fa-play standout-color-text"          
+                [rounded]="true" 
+                styleClass="icon-button transparent-color hover-color"
+                (onClick)="onPlayRecording($event,recording)"/>
+            <div class="file-label-container content-color-text"> 
+                <span class="file-label">{{getRecordingLabel(recording)}}</span> 
+            </div>
+            <p-button 
+                icon="fa fa-times-circle content-color-text"          
+                [rounded]="true" 
+                styleClass="icon-button transparent-color hover-color"
+                (onClick)="onUnarchiveRecording($event,recording)"/>
+        </div>
+    </div>
+
+    <div class="calendar-container background-color-2 drop-shadow">
+        <p-calendar 
+            [(ngModel)]="selectedDateRange"
+            (ngModelChange)="onSelectedDateChanged()"
+            [iconDisplay]="'input'"
+            [showIcon]="true"
+            inputId="icondisplay"
+            selectionMode="range"
+            styleClass="calendar drop-shadow"
+            (onSelect)="updateDisplay()"
+            (onFocus)="updateDisplay()">
+            <ng-template pTemplate="date" let-date>
+                <span [ngStyle]="dayHasRecordings(date.day, date.month, date.year) ? {'font-weight': 'bolder', 'color': 'var(--color_standout)'} : {}">
+                    {{date.day}}
+                </span>
+            </ng-template>
+        </p-calendar>
+    </div>
+    
+</div>

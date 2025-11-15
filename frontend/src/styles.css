@@ -1,0 +1,109 @@
+@import "primeng/resources/themes/lara-light-blue/theme.css";
+@import "primeng/resources/primeng.css";
+@import "primeicons/primeicons.css";
+
+@font-face {
+  font-family: 'Inter-Bold';
+  src: url('../public/fonts/Inter-Bold.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Inter-Regular';
+  src: url('../public/fonts/Inter-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Inter-Medium';
+  src: url('../public/fonts/Inter-Medium.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+/* COLOR PALETTE */
+:root {
+  --color_background_1: #252422;
+  --color_background_2:#403d39;
+  --color_content : #c6c6c6;
+  --color_hover: #6f6666;
+  --color_transparent : #00000000;
+  --color_standout : #a80000;
+  --color_green : #b0dfb7;
+}
+
+.background-color-1 { background-color: var(--color_background_1); }
+.background-color-2 { background-color: var(--color_background_2); }
+.content-color { background-color: var(--color_content); }
+.content-color-text { color: var(--color_content); }
+.standout-color { background-color: var(--color_standout); }
+.standout-color-text { color: var(--color_standout); }
+.transparent-color { background-color: var(--color_transparent); }
+.hover-color:hover { background-color: var(--color_hover); }
+.hover-content-color:hover { background-color: var(--color_content); }
+.hover-color-text:hover { color: var(--color_hover); }
+.hover-color-standout:hover { background-color: red; }
+.black-color-text { color : black; }
+.white-color { background-color : white; }
+.white-color-text { color : white; }
+
+.icon-button{
+  width : 30px;
+  height : 30px;
+  border-style: none;
+  box-shadow:none;
+}
+
+.text-button{
+  display: flex;
+  height : 30px;
+  width: fit-content;
+  border-style: none;
+  box-shadow:none;
+  font-size: 12px;
+  padding-left: 10px;
+  padding-right: 10px;
+  align-content: center;
+}
+
+.small-icon-button{
+  width: 21px;
+  height: 21px;
+  padding: 0px;
+  margin: 0px;
+  border-radius: 11px;
+  border: none;
+}
+.small-icon-centered{
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+  margin-left: auto;
+  margin-right: auto;
+  display: block !important;
+}
+
+.drop-shadow{
+  filter : drop-shadow(0px 2px 2px #000000);
+}
+
+.blink{
+  animation: text-blinker 1s linear infinite; 
+}
+
+@keyframes text-blinker {
+  50% {
+    color: red;
+  }
+}

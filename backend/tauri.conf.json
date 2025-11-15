@@ -1,0 +1,80 @@
+{
+  "build": {
+    "beforeBuildCommand": "npm run build",
+    "beforeDevCommand": "npm run dev",
+    "devPath": "../frontend/dist/frontend/browser",
+    "distDir": "../frontend/dist/frontend/browser"
+  },
+  "package": {
+    "productName": "BirdsWatcher",
+    "version": "0.1.0"
+  },
+  "tauri": {
+    "allowlist": 
+    {
+      "protocol": {
+        "asset": true,
+        "assetScope": ["**/*.mp4","**/*.m3u8","**/*.ts"]
+      },
+      "dialog": {
+        "all": true,
+        "ask": true,
+        "confirm": true,
+        "message": true,
+        "open": true,
+        "save": true
+      },
+      "window": {
+        "all": true
+      }
+    },
+    "bundle": {
+      "active": true,
+      "category": "DeveloperTool",
+      "copyright": "",
+      "deb": {
+        "depends": []
+      },
+      "externalBin": [],
+      "icon": [
+        "icons/icon.ico"
+      ],
+      "identifier": "com.tauri.dev",
+      "longDescription": "",
+      "macOS": {
+        "entitlements": null,
+        "exceptionDomain": "",
+        "frameworks": [],
+        "providerShortName": null,
+        "signingIdentity": null
+      },
+      "resources": [],
+      "shortDescription": "",
+      "targets": "all",
+      "windows": {
+        "certificateThumbprint": null,
+        "digestAlgorithm": "sha256",
+        "timestampUrl": ""
+      }
+    },
+    "security": {
+      "dangerousDisableAssetCspModification": ["style-src", "script-src", "default-src"],
+      "csp": "media-src asset: http://asset.localhost blob: http://asset.localhost"
+    },
+    "updater": {
+      "active": false
+    },
+    "windows": [
+      {
+        "width": 1200,
+        "height": 700,
+        "fullscreen": false,
+        "resizable": true,
+        "title": "BirdsWatcher",
+        "focus" : true,
+        "decorations": false,
+        "transparent": true
+      }
+    ]
+  }
+}

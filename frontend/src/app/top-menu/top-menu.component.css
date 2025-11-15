@@ -1,0 +1,118 @@
+.top-menu{
+    display: flex;
+    padding-left: 5px;
+    gap: 10px;
+    align-items: center;
+    justify-content: left;
+    background-color: var(--color_background_2);
+    width: 300px;
+    height: 50px;
+}
+
+/* -----------------------------------------------*/
+/* DROPDOWN */
+/* -----------------------------------------------*/
+
+/*Drop down*/
+
+.p-dropdown {
+    &.camera-selection-dropdown {
+        width: 120px;
+        height: 30px;
+        margin-right: 10px;
+        box-shadow:none;
+    }
+}
+
+.p-element.p-dropdown-label.p-inputtext {
+    height: 100%;
+    width: 100px;
+    overflow: hidden;
+    white-space:nowrap;
+    text-overflow: ellipsis;
+    padding-left: 8px;
+    padding-top: 8px;
+    font-size: 12px !important;
+    display:inline-block;
+    align-items: center;
+    color : black;
+}
+
+.p-dropdown-trigger {
+    width : 20px;
+}
+
+.p-dropdown-items .ng-star-inserted{
+    padding: 0px;
+}
+
+.p-dropdown-item-group .ng-star-inserted{
+    display: flex;
+    justify-content: center;
+    padding-top: 5px;
+}
+
+/*Add camera*/
+
+.add-camera-button{
+    font-size: 9px !important;
+    padding: 7px;
+    background-color: var(--color_transparent);
+    border-color: var(--color_transparent);
+    color: var(--color_black);
+}
+
+.add-camera-button:hover{
+    background-color: var(--color_green);
+}
+
+/*Camera choices*/
+
+.p-ripple.p-element.p-dropdown-item
+{
+    padding-left: 7px;
+    padding-right: 7px;
+    padding-top: 1px;
+    padding-bottom: 1px;
+    background-color: var(--color_white);
+}
+
+.p-ripple.p-element.p-dropdown-item:hover
+{
+    background-color: var(--color_mouseover_1);
+}
+
+.dropdown-choice
+{
+    padding-left: 5px;
+    width: 180px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    border-radius: 5px;
+}
+
+.dropdown-choice-label
+{
+    align-self: center;
+    font-size: 12px !important;
+    float: left;
+    width: 150px;
+    overflow:hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.remove-camera-icon
+{
+    color: var(--color_black);
+}
+
+/* -----------------------------------------------*/
+/* STATE ICON */
+/* -----------------------------------------------*/
+
+.state-icon
+{
+    transform: scale(1.3);
+}

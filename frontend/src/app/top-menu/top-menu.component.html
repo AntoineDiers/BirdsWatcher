@@ -1,0 +1,66 @@
+
+<div class="top-menu">
+
+    <p-button 
+        icon="fa fa-sliders content-color-text"      
+        [rounded]="true"
+        (onClick)="onSelectSettings($event)"
+        [styleClass]="backendSubscriber.backendState?.selected_menu == 'Settings' ? 
+        'icon-button standout-color hover-color-standout' : 'icon-button transparent-color hover-color-standout'"/>
+    <p-button 
+        icon="fa fa-video-camera content-color-text" 
+        [rounded]="true"
+        (onClick)="onSelectLivestream($event)"
+        [styleClass]="backendSubscriber.backendState?.selected_menu == 'Live' ? 
+        'icon-button standout-color hover-color-standout' : 'icon-button transparent-color hover-color-standout'"/>
+    <p-button 
+        icon="fa fa-film content-color-text"       
+        [rounded]="true"
+        (onClick)="onSelectRecordings($event)"
+        [styleClass]="backendSubscriber.backendState?.selected_menu == 'Files' ? 
+        'icon-button standout-color hover-color-standout' : 'icon-button transparent-color hover-color-standout'"/>
+
+    <div [formGroup]="topMenuFormGroup">
+        <p-dropdown 
+            [options]="getCamerasList()"
+            [group]="true"
+            formControlName="selectedCamera"
+            dataKey="value.config.id"
+            optionLabel="value.config.name"
+            dropdownIcon="fa fa-0.5x fa-chevron-down"
+            (onChange)="onSelectCamera($event)"
+            styleClass="camera-selection-dropdown">
+            <ng-template let-group pTemplate="group">
+                <p-button 
+                    *ngIf="group.label == 'add_camera_field'"
+                    icon="fa fa-2x fa-plus-circle black-color-text"   
+                    label="Ajouter une caméra"    
+                    [rounded]="true"
+                    styleClass="text-button transparent-color hover-color-standout black-color-text"
+                    (onClick)="onAddCamera($event)">
+                </p-button>
+            </ng-template>
+            <ng-template let-choice pTemplate="item">
+                <div>
+                    <div class="dropdown-choice hover-content-color">
+                        <div class="dropdown-choice-label">{{ choice.value.config.name }}</div>
+                        <p-button 
+                            icon="fa fa-0.1x fa-trash black-color-text"       
+                            [rounded]="true"
+                            styleClass="icon-button transparent-color hover-color-standout"
+                            (onClick)="onRemoveCamera($event,choice.value.config.id)">
+                        </p-button>
+                    </div>
+                </div>
+            </ng-template>
+        </p-dropdown>
+    </div>
+
+    <i *ngIf="getCameraState() == 'disconnected'"
+        class="fa fas fa-spinner fa-spin content-color-text state-icon"></i>
+    <i *ngIf="getCameraState() == 'connected'"
+        class="fa fa-signal content-color-text state-icon"></i>
+    <i *ngIf="getCameraState() == 'recording'"
+        class="fa fa-circle content-color-text blink state-icon"></i>
+
+</div>

@@ -1,0 +1,194 @@
+<div class="settings-menu">
+
+    <div class="settings-menu-scrollable">
+        <!-- SETTINGS -->
+
+        <div class="header content-color-text">
+            <span>Configuration</span>
+        </div>
+
+        <div class="separating-line content-color"></div>
+
+        <div class="settings-field">
+            <div class="settings-field-label-container">
+                <span class = "settings-field-label content-color-text">Nom</span>
+            </div>
+            <div class="settings-field-input">
+                <input 
+                    pInputText
+                    type="text"
+                    [formControl]="formGroup.controls.cameraName"/>
+            </div>
+        </div>
+
+        <div class="settings-field">
+            <div class="settings-field-label-container">
+                <span class = "settings-field-label content-color-text">Ip</span>
+            </div>
+            <div class="settings-field-input">
+                <input 
+                    pInputText
+                    type="text"
+                    [formControl]="formGroup.controls.cameraIp"/>
+            </div>
+        </div>
+
+        <div class="settings-field">
+            <div class="settings-field-label-container">
+                <span class = "settings-field-label content-color-text">Username</span>
+            </div>
+            <div class="settings-field-input">
+                <input 
+                    pInputText
+                    type="text"
+                    [formControl]="formGroup.controls.cameraUsername"/>
+            </div>
+        </div>
+
+        <div class="settings-field">
+            <div class="settings-field-label-container">
+                <span class = "settings-field-label content-color-text">Password</span>
+            </div>
+            <div class="settings-field-input">
+                <input 
+                    pInputText
+                    type="text"
+                    [formControl]="formGroup.controls.cameraPassword"/>
+            </div>
+        </div>
+
+        <div class="settings-field">
+            <div class="settings-field-label-container">
+                <span class = "settings-field-label content-color-text">Dossier</span>
+            </div>
+            <div class="settings-field-input">
+                <input 
+                    pInputText
+                    type="text"
+                    [formControl]="formGroup.controls.cameraFolder"/>
+                <p-button 
+                    icon="fa fa-folder content-color-text"       
+                    [rounded]="true" 
+                    styleClass="icon-button transparent-color hover-color"
+                    (onClick)="onChoseFolder($event)"/>
+            </div>
+        </div>
+
+        <div class="settings-field">
+            <div class="settings-field-label-container">
+                <span class = "settings-field-label content-color-text">Résolution</span>
+            </div>
+            <div class="settings-field-input">
+                <p-dropdown 
+                    styleClass="resolution-dropdown"
+                    [options]="availableResolutions" 
+                    [formControl]="formGroup.controls.cameraResolution">
+                </p-dropdown>
+            </div>
+        </div>
+
+        <div class="header content-color-text">
+            <span>Enregistrements</span>
+        </div>
+
+        <div class="separating-line content-color"></div>
+
+        <div class="settings-field">
+            <div class="settings-field-label-container">
+                <span class = "settings-field-label content-color-text">Seuil</span>
+            </div>
+            <div class="slider-container">
+                <p-slider [formControl]="formGroup.controls.cameraDetectionScore" [disabled]="true" styleClass="slider hidden-handle" />
+                <p-slider [formControl]="formGroup.controls.cameraDetectionThreshold" styleClass="slider" />
+            </div>
+            <p class="slider-text content-color-text">{{formGroup.controls.cameraDetectionThreshold.value}}</p>
+        </div>
+
+        <div class="settings-field">
+            <div class="settings-field-label-container">
+                <span class = "settings-field-label content-color-text">Durée (s)</span>
+            </div>
+            <div class="slider-container">
+                <p-slider [formControl]="formGroup.controls.cameraClipDuration" [max]="180" styleClass="slider" />
+            </div>
+            <p class="slider-text content-color-text">{{formGroup.controls.cameraClipDuration.value}}</p>
+        </div>
+        
+        <!-- SCHEDULE -->
+        
+        <div class="header content-color-text">
+            <span>Calendrier</span>
+        </div>
+
+        <div class="days-container">
+            <div *ngFor="let daySchedule of scheduleForm">
+                
+                <div  class="day-container background-color-2 drop-shadow">
+                    <div class="day-header-container">
+                        <div class="schedule-day-label content-color-text">
+                            {{ daySchedule.day }}
+                        </div>
+
+                        <button
+                            class="small-icon-button background-color-2 hover-color"      
+                            (click)="onAddTimePeriod(daySchedule.day)">
+                            <i class="pi pi-plus small-icon-centered content-color-text"></i>
+                        </button>
+                    </div>
+
+                    <div class="vertical-container">
+                        <div *ngFor="let timePeriodFormGroup of daySchedule.schedule; let timePeriodIndex = index;">
+                            
+                            <form [formGroup]="timePeriodFormGroup" maxlength="2" class="time-period-container">
+                                <p-calendar appendTo="body"
+                                    inputStyleClass="time-period-input drop-shadow"
+                                    formControlName="start" 
+                                    [timeOnly]="true"
+                                    (onSelect)="updateDisplay()"
+                                    (onFocus)="updateDisplay()"/>
+                                
+                                <span class="time-period-text content-color-text">-</span>
+                                <p-calendar appendTo="body"
+                                    inputStyleClass="time-period-input drop-shadow"
+                                    formControlName="end" 
+                                    [timeOnly]="true"
+                                    (onSelect)="updateDisplay()"
+                                    (onFocus)="updateDisplay()"/>
+
+                                <button
+                                    class="small-icon-button background-color-2 hover-color"      
+                                    (click)="onRemoveTimePeriod(daySchedule.day, timePeriodIndex)">
+                                    <i class="pi pi-trash small-icon-centered content-color-text"></i>
+                                </button>
+                            </form>
+
+                        </div>
+                    </div>
+
+                    
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- CONFIRM -->
+    
+    <div class="validation-area">
+        
+        <p-button 
+            icon="fa fa-2x fa-times-circle content-color-text"
+            label="Annuler"          
+            [rounded]="true" 
+            styleClass="text-button standout-color hover-color-standout validation-button content-color-text drop-shadow"
+            (onClick)="onCancel($event)"/>
+
+        <p-button 
+            icon="fa fa-2x fa-check-circle content-color-text"       
+            label="Confirmer"   
+            [rounded]="true" 
+            styleClass="text-button standout-color hover-color-standout validation-button content-color-text drop-shadow"
+            (onClick)="onSave($event)"/>
+        
+    </div>
+</div>

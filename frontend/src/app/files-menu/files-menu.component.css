@@ -1,0 +1,96 @@
+.files-menu{
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.files-menu-scrollable{
+  width: 100%;
+  height: calc(100% - 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+  gap: 5px;
+  padding-top: 5px;
+}
+
+::-webkit-scrollbar {
+    display: none;
+}
+
+.file-entry{
+  width: 80%;
+  height: 30px;
+  padding-left: 0px;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: row;
+  align-content: center;
+  justify-content: flex-start;
+}
+
+.file-label-container{
+  display: flex;
+  align-items: center;
+  justify-items: center;
+  width: 180px;
+  margin-right: 2px;
+  margin-left: 2px;
+}
+
+.file-label{
+  height: fit-content;
+  width: 100%;
+  text-overflow: ellipsis;
+  white-space:nowrap;
+  overflow: hidden;
+  font-size: 12px;
+}
+
+.header{
+  margin-top: 20px;
+  font-size: 14px;
+  font-family: 'Inter-Medium';
+}
+
+.separating-line{
+  width: 85%;
+  min-height: 2px !important;
+  margin-bottom: 20px;
+}
+
+/* CALENDAR */
+
+.calendar-container{
+  width: 100%;
+  height: 40px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  padding-top: 5px;
+}
+
+.p-calendar
+{
+  width: 130px;
+  height: 30px;
+}
+
+.p-element.p-inputtext.p-component{
+  font-size: 14px;
+}
+
+.p-datepicker {
+  transform: translateX(-140px) scale(0.6);
+  border-radius: 20px;
+}
+
+.p-datepicker-header {
+    background-color: var(--color_content);
+    border-radius: 20px;
+  }
+

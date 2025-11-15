@@ -1,0 +1,33 @@
+<div class="side-pannel-maximized" *ngIf="minimized == false">
+    
+    <div class="top-menu-container">
+        <top-menu></top-menu>
+    </div>
+
+    <div class="menu-container">
+        <settings *ngIf="settingsMenuActive()"></settings>
+        <files-menu *ngIf="filesMenuActive()"></files-menu>
+        <live-menu *ngIf="liveMenuActive()"></live-menu>
+    </div>
+
+    <div class="minimize-button-container">
+        <p-button
+            icon="fa fa-chevron-left white-color-text" 
+            [rounded]="true" 
+            styleClass="icon-button standout-color hover-color"
+            (onClick)="onMinimise($event)"/>
+    </div>
+
+</div>
+
+<div class="side-pannel-minimized" *ngIf="minimized == true">
+
+    <div class="minimize-button-container">
+        <p-button
+            icon="fa fa-chevron-right white-color-text" 
+            [rounded]="true" 
+            styleClass="icon-button standout-color hover-color"
+            (onClick)="onMaximise($event)"/>
+    </div>
+
+</div>

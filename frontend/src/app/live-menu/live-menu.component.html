@@ -1,0 +1,24 @@
+<div class="live-menu">
+
+    <p-button *ngIf="!manualRecordingOn()"
+        icon="fa fa-2x fa-dot-circle-o standout-color-text"
+        label="Démarrer un enregistrement"          
+        [rounded]="true" 
+        styleClass="live-button background-color-2 hover-color content-color-text drop-shadow"
+        (onClick)="onStartRecording($event)"/>
+
+    <p-button *ngIf="manualRecordingOn()"
+        icon="fa fa-2x fa-stop-circle-o standout-color-text blink"
+        label="Arrêter l'enregistrement"          
+        [rounded]="true" 
+        styleClass="live-button background-color-2 hover-color content-color-text drop-shadow"
+        (onClick)="onStopRecording($event)"/>
+
+    <p-button
+        icon="fa fa-2x fa-picture-o standout-color-text"
+        label="Capture d'écran"          
+        [rounded]="true" 
+        styleClass="live-button background-color-2 hover-color content-color-text drop-shadow"
+        (onClick)="onSaveScreenshot($event)"/>
+    
+</div>
